@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Facilities | Ambara Retreat, Ella</title>
+  <meta name="description" content="Restaurant menus, spa treatments, pool and gym schedules at Ambara Retreat." />
+  <meta name="theme-color" content="#0d1a30" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Marcellus&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <!-- Apply saved theme and text size before the page paints (avoids a flash) -->
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem("ambara.theme"));
+      var s = JSON.parse(localStorage.getItem("ambara.text"));
+      if (t) document.documentElement.dataset.theme = t;
+      if (s) document.documentElement.dataset.text = s;
+    } catch (e) {}
+  </script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tabs.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Ambara Retreat home">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="13" r="5"/><path d="M2 26l8-9 5 5 6-8 9 12z"/></svg>
+        <span>Ambara</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="room-service.html">Room service</a></li>
+          <li><a href="facilities.html" aria-current="page">Facilities</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="tours.html">Tours</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="help.html">Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="room-service.html#order">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="visually-hidden" id="cart-link-label">Your order</span>
+          <span class="cart-count" data-count="0" aria-hidden="true">0</span>
+        </a>
+        <button class="icon-btn" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          <span class="visually-hidden">Display settings</span>
+        </button>
+      </div>
+
+      <div class="settings-panel" id="settings-panel" hidden>
+        <h2>Display settings</h2>
+        <div class="setting-row">
+          <span id="label-text">Larger text</span>
+          <button class="switch" type="button" data-setting="text" aria-pressed="false" aria-labelledby="label-text"></button>
+        </div>
+        <div class="setting-row">
+          <span id="label-theme">Dark mode</span>
+          <button class="switch" type="button" data-setting="theme" aria-pressed="false" aria-labelledby="label-theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <div class="container">
+      <header class="page-intro">
+        <h1>Hotel facilities</h1>
+        <p>Menus, spa treatments and opening hours. Tap a section to open it.</p>
+      </header>
+
+      <div class="accordion">
+        <details open>
+          <summary>Mist Terrace restaurant <span class="summary-note">07:00–22:30</span></summary>
+          <div class="panel">
+            <p>Our open terrace looks across Ella Gap. Breakfast is served until 10:30, lunch 12:00–15:00 and dinner 18:30–22:30. Reservations recommended for dinner.</p>
+            <div class="tabs" id="restaurant-tabs">
+              <div role="tablist" aria-label="Restaurant menu">
+                <button role="tab" id="r-tab-1" aria-controls="r-panel-1" aria-selected="true">Breakfast</button>
+                <button role="tab" id="r-tab-2" aria-controls="r-panel-2" aria-selected="false" tabindex="-1">Lunch</button>
+                <button role="tab" id="r-tab-3" aria-controls="r-panel-3" aria-selected="false" tabindex="-1">Dinner</button>
+              </div>
+              <div role="tabpanel" id="r-panel-1" aria-labelledby="r-tab-1" tabindex="0">
+                <ul class="menu-list">
+                  <li><span>Sri Lankan breakfast<small>String hoppers, dhal curry, pol sambol, egg</small></span><span class="price">LKR 2,400</span></li>
+                  <li><span>Hill country pancakes<small>Kithul treacle, banana, buffalo curd</small></span><span class="price">LKR 1,900</span></li>
+                  <li><span>Continental platter<small>Pastries, fruit, eggs any style</small></span><span class="price">LKR 2,600</span></li>
+                </ul>
+              </div>
+              <div role="tabpanel" id="r-panel-2" aria-labelledby="r-tab-2" tabindex="0" hidden>
+                <ul class="menu-list">
+                  <li><span>Rice and curry<small>Five vegetable curries, papadam, choice of chicken or fish</small></span><span class="price">LKR 3,200</span></li>
+                  <li><span>Kottu roti<small>Chicken, egg or vegetable</small></span><span class="price">LKR 2,500</span></li>
+                  <li><span>Garden salad bowl<small>Avocado, roasted pumpkin, cashew dressing</small></span><span class="price">LKR 2,200</span></li>
+                </ul>
+              </div>
+              <div role="tabpanel" id="r-panel-3" aria-labelledby="r-tab-3" tabindex="0" hidden>
+                <ul class="menu-list">
+                  <li><span>Jaffna crab curry<small>Served with red rice and pittu</small></span><span class="price">LKR 6,800</span></li>
+                  <li><span>Black pork curry<small>Goraka, roasted spices, coconut roti</small></span><span class="price">LKR 4,600</span></li>
+                  <li><span>Tea-smoked chicken<small>Dimbula tea, lemongrass jus, garden greens</small></span><span class="price">LKR 4,200</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Ambara Spa <span class="summary-note">09:00–21:00</span></summary>
+          <div class="panel">
+            <p>Ayurvedic treatments in three garden pavilions. Please book at least two hours ahead.</p>
+            <ul class="menu-list">
+              <li><span>Abhyanga full-body oil massage<small>60 minutes</small></span><span class="price">LKR 14,500</span></li>
+              <li><span>Shirodhara warm-oil therapy<small>45 minutes</small></span><span class="price">LKR 12,000</span></li>
+              <li><span>Hiker's leg and foot recovery<small>30 minutes, ideal after Little Adam's Peak</small></span><span class="price">LKR 7,500</span></li>
+              <li><span>Herbal steam and scrub<small>40 minutes</small></span><span class="price">LKR 9,000</span></li>
+            </ul>
+            <a class="btn btn-primary btn-sm" href="offers.html?filter=spa">See spa offers and book</a>
+          </div>
+        </details>
+
+        <details>
+          <summary>Pool and fitness studio <span class="summary-note">Timetable</span></summary>
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <caption>Weekly schedule</caption>
+                <thead>
+                  <tr><th scope="col">Activity</th><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Where</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Infinity pool</td><td>Daily</td><td>06:00–20:00</td><td>Lower garden</td></tr>
+                  <tr><td>Lap swim, adults only</td><td>Daily</td><td>06:00–08:00</td><td>Infinity pool</td></tr>
+                  <tr><td>Fitness studio</td><td>Daily</td><td>24 hours, room key access</td><td>Level 1</td></tr>
+                  <tr><td>Sunrise yoga</td><td>Mon, Wed, Fri, Sun</td><td>06:30–07:30</td><td>Yoga deck</td></tr>
+                  <tr><td>Aqua fitness</td><td>Tue, Thu, Sat</td><td>16:00–16:45</td><td>Infinity pool</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="notice">Towels are at the pool hut. Children under 12 need an adult in the pool at all times.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Other facilities</summary>
+          <div class="panel">
+            <ul class="menu-list">
+              <li><span>Ridge bar<small>Cocktails and arrack tastings, 17:00–23:30</small></span></li>
+              <li><span>Tea library<small>Self-serve Uva teas and books, open all day, Level 2</small></span></li>
+              <li><span>Laundry service<small>Same-day if collected by 10:00. Request it from Housekeeping</small></span></li>
+              <li><span>Airport and station transfers<small>Book through chat or the front desk</small></span></li>
+              <li><span>Free parking<small>Ten spaces at the main gate</small></span></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Ambara Retreat</strong>, Passara Road, Ella, Sri Lanka. Front desk: dial 0 from your room phone, open 24 hours.</p>
+      <p>Need help right now? <a href="help.html">Emergency contacts</a>. Student prototype for Three Sixty Nine; bookings and payments are simulated.</p>
+    </div>
+  </footer>
+
+  <nav class="tab-bar" aria-label="Quick navigation">
+    <ul>
+      <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a></li>
+      <li><a href="room-service.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg><span>Dine</span></a></li>
+      <li><a href="facilities.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><span>Stay</span></a></li>
+      <li><a href="tours.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></a></li>
+      <li><a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg><span>Help</span></a></li>
+    </ul>
+  </nav>
+</body>
+</html>

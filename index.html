@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Home | Ambara Retreat, Ella</title>
+  <meta name="description" content="Digital concierge for guests of Ambara Retreat, Ella." />
+  <meta name="theme-color" content="#0d1a30" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Marcellus&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <!-- Apply saved theme and text size before the page paints (avoids a flash) -->
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem("ambara.theme"));
+      var s = JSON.parse(localStorage.getItem("ambara.text"));
+      if (t) document.documentElement.dataset.theme = t;
+      if (s) document.documentElement.dataset.text = s;
+    } catch (e) {}
+  </script>
+  <script src="js/app.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Ambara Retreat home">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="13" r="5"/><path d="M2 26l8-9 5 5 6-8 9 12z"/></svg>
+        <span>Ambara</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="room-service.html">Room service</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="tours.html">Tours</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="help.html">Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="room-service.html#order">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="visually-hidden" id="cart-link-label">Your order</span>
+          <span class="cart-count" data-count="0" aria-hidden="true">0</span>
+        </a>
+        <button class="icon-btn" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          <span class="visually-hidden">Display settings</span>
+        </button>
+      </div>
+
+      <div class="settings-panel" id="settings-panel" hidden>
+        <h2>Display settings</h2>
+        <div class="setting-row">
+          <span id="label-text">Larger text</span>
+          <button class="switch" type="button" data-setting="text" aria-pressed="false" aria-labelledby="label-text"></button>
+        </div>
+        <div class="setting-row">
+          <span id="label-theme">Dark mode</span>
+          <button class="switch" type="button" data-setting="theme" aria-pressed="false" aria-labelledby="label-theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero" aria-labelledby="hero-title">
+
+      <svg class="hero-art" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 210 L120 150 L230 190 L360 90 L470 160 L560 120 L700 200 L820 110 L930 170 L1060 70 L1180 150 L1300 110 L1440 170 V400 H0 Z" fill="#1b2c4b"/>
+        <path d="M0 260 L150 200 L280 250 L400 180 L540 240 L660 190 L790 260 L910 200 L1040 250 L1150 180 L1290 240 L1440 210 V400 H0 Z" fill="#24385c"/>
+        <path d="M0 320 L180 270 L320 300 L470 250 L620 300 L760 260 L900 310 L1060 260 L1210 300 L1340 270 L1440 290 V400 H0 Z" fill="#30476e"/>
+        <path d="M0 400 V360 C200 330 380 345 560 352 C760 360 960 330 1160 340 C1280 346 1380 352 1440 350 V400 Z" fill="var(--bg)"/>
+      </svg>
+      <div class="container">
+        <p class="hero-greeting" id="greeting">Welcome to Ambara</p>
+        <h1 id="hero-title">Everything for your stay, in one place</h1>
+        <p>Order to your room, book the spa, plan a day in the hills or talk to reception. No need to call.</p>
+        <ul class="hero-meta">
+          <li>Ella time <strong id="ella-time">--:--</strong></li>
+          <li>Outside <strong>19°C, morning mist</strong></li>
+          <li>Wi-Fi <strong>AmbaraGuest</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="quick-actions" aria-label="What would you like to do?">
+        <a href="room-service.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg><strong>Order food</strong><span>Breakfast, meals and drinks to your room</span></a>
+        <a href="room-service.html#housekeeping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3l-4 9"/><path d="M6 12h8l2 9H4z"/><path d="M8 16v5M12 16v5"/></svg><strong>Housekeeping</strong><span>Towels, cleaning, laundry</span></a>
+        <a href="facilities.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-5 0-8-3-8-7 3 0 6 1 8 4 2-3 5-4 8-4 0 4-3 7-8 7z"/><path d="M12 18c-2-3-2-7 0-11 2 4 2 8 0 11z"/></svg><strong>Spa and facilities</strong><span>Menus, treatments, pool and gym hours</span></a>
+        <a href="offers.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg><strong>Guest offers</strong><span>Savings on spa, dining and events</span></a>
+        <a href="tours.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><strong>Tours</strong><span>Nine Arches, Little Adam's Peak and more</span></a>
+        <a href="feedback.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><strong>Feedback</strong><span>Requests, comments or complaints</span></a>
+        <a href="#" data-open-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H8l-4 4z"/></svg><strong>Chat with reception</strong><span>Replies in about a minute</span></a>
+        <a href="help.html" class="urgent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/></svg><strong>Emergency help</strong><span>Front desk and emergency numbers</span></a>
+      </nav>
+
+      <div class="home-columns section">
+        <section aria-labelledby="today-title">
+          <div class="section-head">
+            <h2 id="today-title">Open today</h2>
+            <a href="facilities.html">All facilities</a>
+          </div>
+          <ul class="today-list" id="today-list">
+            <li data-open="07:00" data-close="22:30"><span class="muted">07:00–22:30</span><span>Mist Terrace restaurant</span><span class="status-dot">Closed</span></li>
+            <li data-open="06:00" data-close="20:00"><span class="muted">06:00–20:00</span><span>Infinity pool</span><span class="status-dot">Closed</span></li>
+            <li data-open="09:00" data-close="21:00"><span class="muted">09:00–21:00</span><span>Ambara Spa</span><span class="status-dot">Closed</span></li>
+            <li data-open="00:00" data-close="23:59"><span class="muted">24 hours</span><span>Fitness studio</span><span class="status-dot">Closed</span></li>
+            <li data-open="17:00" data-close="23:30"><span class="muted">17:00–23:30</span><span>Ridge bar</span><span class="status-dot">Closed</span></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="requests-title" class="card">
+          <h2 id="requests-title">Your requests</h2>
+          <div id="recent-requests">
+            <p class="empty-state">You haven't placed any orders or requests yet. Anything you order from your room will show here with its status.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="room-service.html#history">See all requests</a>
+        </section>
+      </div>
+
+      <section class="feature-offer section" aria-labelledby="offer-title">
+        <div>
+          <p class="tag">Guest offer, this week only</p>
+          <h2 id="offer-title">Ridge-view massage for two, 25% off</h2>
+          <p>Ninety minutes of Ayurvedic oil massage in the open-air pavilion, finished with king coconut and a view of Ella Gap.</p>
+        </div>
+        <div>
+          <p class="discount">LKR 27,000 <span class="was">LKR 36,000</span></p>
+          <a class="btn btn-primary" href="offers.html">See all offers</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Ambara Retreat</strong>, Passara Road, Ella, Sri Lanka. Front desk: dial 0 from your room phone, open 24 hours.</p>
+      <p>Need help right now? <a href="help.html">Emergency contacts</a>. Student prototype for Three Sixty Nine; bookings and payments are simulated.</p>
+    </div>
+  </footer>
+
+  <nav class="tab-bar" aria-label="Quick navigation">
+    <ul>
+      <li><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a></li>
+      <li><a href="room-service.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg><span>Dine</span></a></li>
+      <li><a href="facilities.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><span>Stay</span></a></li>
+      <li><a href="tours.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></a></li>
+      <li><a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg><span>Help</span></a></li>
+    </ul>
+  </nav>
+</body>
+</html>

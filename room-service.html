@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Room service | Ambara Retreat, Ella</title>
+  <meta name="description" content="Order food, drinks and housekeeping to your room at Ambara Retreat." />
+  <meta name="theme-color" content="#0d1a30" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Marcellus&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <!-- Apply saved theme and text size before the page paints (avoids a flash) -->
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem("ambara.theme"));
+      var s = JSON.parse(localStorage.getItem("ambara.text"));
+      if (t) document.documentElement.dataset.theme = t;
+      if (s) document.documentElement.dataset.text = s;
+    } catch (e) {}
+  </script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tabs.js" defer></script>
+  <script src="js/room-service.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Ambara Retreat home">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="13" r="5"/><path d="M2 26l8-9 5 5 6-8 9 12z"/></svg>
+        <span>Ambara</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="room-service.html" aria-current="page">Room service</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="tours.html">Tours</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="help.html">Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="room-service.html#order">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="visually-hidden" id="cart-link-label">Your order</span>
+          <span class="cart-count" data-count="0" aria-hidden="true">0</span>
+        </a>
+        <button class="icon-btn" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          <span class="visually-hidden">Display settings</span>
+        </button>
+      </div>
+
+      <div class="settings-panel" id="settings-panel" hidden>
+        <h2>Display settings</h2>
+        <div class="setting-row">
+          <span id="label-text">Larger text</span>
+          <button class="switch" type="button" data-setting="text" aria-pressed="false" aria-labelledby="label-text"></button>
+        </div>
+        <div class="setting-row">
+          <span id="label-theme">Dark mode</span>
+          <button class="switch" type="button" data-setting="theme" aria-pressed="false" aria-labelledby="label-theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <div class="container">
+      <header class="page-intro">
+        <h1>Room service</h1>
+        <p>Food and drinks arrive in about 30 minutes, from 06:30 to 23:30. Housekeeping is available all day.</p>
+      </header>
+
+      <div class="order-layout" id="order">
+        <div class="tabs" id="menu-tabs">
+          <div role="tablist" aria-label="Menu sections">
+            <button role="tab" id="tab-breakfast" aria-controls="panel-breakfast" aria-selected="true">Breakfast</button>
+            <button role="tab" id="tab-mains" aria-controls="panel-mains" aria-selected="false" tabindex="-1">Mains</button>
+            <button role="tab" id="tab-drinks" aria-controls="panel-drinks" aria-selected="false" tabindex="-1">Drinks</button>
+            <button role="tab" id="tab-desserts" aria-controls="panel-desserts" aria-selected="false" tabindex="-1">Desserts</button>
+            <button role="tab" id="tab-housekeeping" aria-controls="panel-housekeeping" aria-selected="false" tabindex="-1">Housekeeping</button>
+          </div>
+
+          <h2 class="visually-hidden">Menu</h2>
+          <!-- Menu cards are generated from the MENU list in js/room-service.js -->
+          <section role="tabpanel" id="panel-breakfast" aria-labelledby="tab-breakfast" tabindex="0"><div class="menu-grid" data-category="breakfast">
+              <article class="menu-item" data-id="b1">
+                <h3>Sri Lankan breakfast</h3>
+                <span class="price">LKR 2,400</span>
+                <p>String hoppers, dhal curry, pol sambol and a fried egg</p>
+                <div class="item-foot">
+                  <span class="diet">Can be vegan</span>
+                  <div class="qty" role="group" aria-label="Quantity of Sri Lankan breakfast">
+                    <button type="button" data-change="-1" aria-label="Remove one Sri Lankan breakfast">&minus;</button>
+                    <output aria-live="polite" id="qty-b1">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Sri Lankan breakfast">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="b2">
+                <h3>Hill country pancakes</h3>
+                <span class="price">LKR 1,900</span>
+                <p>Kithul treacle, banana and buffalo curd</p>
+                <div class="item-foot">
+                  <span class="diet">Vegetarian</span>
+                  <div class="qty" role="group" aria-label="Quantity of Hill country pancakes">
+                    <button type="button" data-change="-1" aria-label="Remove one Hill country pancakes">&minus;</button>
+                    <output aria-live="polite" id="qty-b2">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Hill country pancakes">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="b3">
+                <h3>Egg hoppers (3)</h3>
+                <span class="price">LKR 1,600</span>
+                <p>Crisp bowl-shaped hoppers with lunu miris</p>
+                <div class="item-foot">
+                  <span class="diet"></span>
+                  <div class="qty" role="group" aria-label="Quantity of Egg hoppers (3)">
+                    <button type="button" data-change="-1" aria-label="Remove one Egg hoppers (3)">&minus;</button>
+                    <output aria-live="polite" id="qty-b3">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Egg hoppers (3)">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="b4">
+                <h3>Fresh fruit plate</h3>
+                <span class="price">LKR 1,400</span>
+                <p>Papaya, pineapple, rambutan and passion fruit</p>
+                <div class="item-foot">
+                  <span class="diet">Vegan</span>
+                  <div class="qty" role="group" aria-label="Quantity of Fresh fruit plate">
+                    <button type="button" data-change="-1" aria-label="Remove one Fresh fruit plate">&minus;</button>
+                    <output aria-live="polite" id="qty-b4">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Fresh fruit plate">+</button>
+                  </div>
+                </div>
+              </article>
+            </div></section>
+          <section role="tabpanel" id="panel-mains" aria-labelledby="tab-mains" tabindex="0" hidden><div class="menu-grid" data-category="mains">
+              <article class="menu-item" data-id="m1">
+                <h3>Rice and curry</h3>
+                <span class="price">LKR 3,200</span>
+                <p>Five vegetable curries, papadam, chicken or fish</p>
+                <div class="item-foot">
+                  <span class="diet"></span>
+                  <div class="qty" role="group" aria-label="Quantity of Rice and curry">
+                    <button type="button" data-change="-1" aria-label="Remove one Rice and curry">&minus;</button>
+                    <output aria-live="polite" id="qty-m1">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Rice and curry">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="m2">
+                <h3>Chicken kottu roti</h3>
+                <span class="price">LKR 2,500</span>
+                <p>Chopped roti, vegetables, egg and curry gravy</p>
+                <div class="item-foot">
+                  <span class="diet"></span>
+                  <div class="qty" role="group" aria-label="Quantity of Chicken kottu roti">
+                    <button type="button" data-change="-1" aria-label="Remove one Chicken kottu roti">&minus;</button>
+                    <output aria-live="polite" id="qty-m2">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Chicken kottu roti">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="m3">
+                <h3>Jackfruit curry</h3>
+                <span class="price">LKR 2,600</span>
+                <p>Young jackfruit in roasted coconut with red rice</p>
+                <div class="item-foot">
+                  <span class="diet">Vegan</span>
+                  <div class="qty" role="group" aria-label="Quantity of Jackfruit curry">
+                    <button type="button" data-change="-1" aria-label="Remove one Jackfruit curry">&minus;</button>
+                    <output aria-live="polite" id="qty-m3">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Jackfruit curry">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="m4">
+                <h3>Club sandwich</h3>
+                <span class="price">LKR 2,300</span>
+                <p>Grilled chicken, egg, tomato and fries</p>
+                <div class="item-foot">
+                  <span class="diet"></span>
+                  <div class="qty" role="group" aria-label="Quantity of Club sandwich">
+                    <button type="button" data-change="-1" aria-label="Remove one Club sandwich">&minus;</button>
+                    <output aria-live="polite" id="qty-m4">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Club sandwich">+</button>
+                  </div>
+                </div>
+              </article>
+            </div></section>
+          <section role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0" hidden><div class="menu-grid" data-category="drinks">
+              <article class="menu-item" data-id="d1">
+                <h3>Pot of Uva black tea</h3>
+                <span class="price">LKR 800</span>
+                <p>Grown 20 km from the hotel</p>
+                <div class="item-foot">
+                  <span class="diet">Vegan</span>
+                  <div class="qty" role="group" aria-label="Quantity of Pot of Uva black tea">
+                    <button type="button" data-change="-1" aria-label="Remove one Pot of Uva black tea">&minus;</button>
+                    <output aria-live="polite" id="qty-d1">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Pot of Uva black tea">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="d2">
+                <h3>King coconut</h3>
+                <span class="price">LKR 700</span>
+                <p>Served chilled in the shell</p>
+                <div class="item-foot">
+                  <span class="diet">Vegan</span>
+                  <div class="qty" role="group" aria-label="Quantity of King coconut">
+                    <button type="button" data-change="-1" aria-label="Remove one King coconut">&minus;</button>
+                    <output aria-live="polite" id="qty-d2">0</output>
+                    <button type="button" data-change="1" aria-label="Add one King coconut">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="d3">
+                <h3>Fresh lime soda</h3>
+                <span class="price">LKR 900</span>
+                <p>Sweet, salted or mixed</p>
+                <div class="item-foot">
+                  <span class="diet">Vegan</span>
+                  <div class="qty" role="group" aria-label="Quantity of Fresh lime soda">
+                    <button type="button" data-change="-1" aria-label="Remove one Fresh lime soda">&minus;</button>
+                    <output aria-live="polite" id="qty-d3">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Fresh lime soda">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="d4">
+                <h3>Ceylon arrack sour</h3>
+                <span class="price">LKR 2,200</span>
+                <p>Coconut arrack, lime, egg white</p>
+                <div class="item-foot">
+                  <span class="diet">Contains alcohol</span>
+                  <div class="qty" role="group" aria-label="Quantity of Ceylon arrack sour">
+                    <button type="button" data-change="-1" aria-label="Remove one Ceylon arrack sour">&minus;</button>
+                    <output aria-live="polite" id="qty-d4">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Ceylon arrack sour">+</button>
+                  </div>
+                </div>
+              </article>
+            </div></section>
+          <section role="tabpanel" id="panel-desserts" aria-labelledby="tab-desserts" tabindex="0" hidden><div class="menu-grid" data-category="desserts">
+              <article class="menu-item" data-id="s1">
+                <h3>Watalappan</h3>
+                <span class="price">LKR 1,200</span>
+                <p>Jaggery and coconut custard with cashews</p>
+                <div class="item-foot">
+                  <span class="diet">Vegetarian</span>
+                  <div class="qty" role="group" aria-label="Quantity of Watalappan">
+                    <button type="button" data-change="-1" aria-label="Remove one Watalappan">&minus;</button>
+                    <output aria-live="polite" id="qty-s1">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Watalappan">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="s2">
+                <h3>Curd and treacle</h3>
+                <span class="price">LKR 1,000</span>
+                <p>Buffalo curd with kithul treacle</p>
+                <div class="item-foot">
+                  <span class="diet">Vegetarian</span>
+                  <div class="qty" role="group" aria-label="Quantity of Curd and treacle">
+                    <button type="button" data-change="-1" aria-label="Remove one Curd and treacle">&minus;</button>
+                    <output aria-live="polite" id="qty-s2">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Curd and treacle">+</button>
+                  </div>
+                </div>
+              </article>
+              <article class="menu-item" data-id="s3">
+                <h3>Chocolate biscuit pudding</h3>
+                <span class="price">LKR 1,100</span>
+                <p>A Sri Lankan classic</p>
+                <div class="item-foot">
+                  <span class="diet">Vegetarian</span>
+                  <div class="qty" role="group" aria-label="Quantity of Chocolate biscuit pudding">
+                    <button type="button" data-change="-1" aria-label="Remove one Chocolate biscuit pudding">&minus;</button>
+                    <output aria-live="polite" id="qty-s3">0</output>
+                    <button type="button" data-change="1" aria-label="Add one Chocolate biscuit pudding">+</button>
+                  </div>
+                </div>
+              </article>
+            </div></section>
+
+          <section role="tabpanel" id="panel-housekeeping" aria-labelledby="tab-housekeeping" tabindex="0" hidden>
+            <form class="form card" id="housekeeping-form" novalidate>
+              <fieldset class="field">
+                <legend>What do you need?</legend>
+                <p class="hint" id="hk-items-hint">Choose one or more.</p>
+                <div class="housekeeping-grid" aria-describedby="hk-items-hint">
+                  <label class="choice"><input type="checkbox" name="hk" value="Extra towels" /><span>Extra towels</span></label>
+                  <label class="choice"><input type="checkbox" name="hk" value="Fresh bed linen" /><span>Fresh bed linen</span></label>
+                  <label class="choice"><input type="checkbox" name="hk" value="Room cleaning" /><span>Room cleaning</span></label>
+                  <label class="choice"><input type="checkbox" name="hk" value="Toiletries" /><span>Toiletries</span></label>
+                  <label class="choice"><input type="checkbox" name="hk" value="Evening turndown" /><span>Evening turndown</span></label>
+                  <label class="choice"><input type="checkbox" name="hk" value="Laundry pickup" /><span>Laundry pickup</span></label>
+                </div>
+                <p class="error-msg" id="hk-error" role="alert"></p>
+              </fieldset>
+              <div class="field-row">
+                <div class="field">
+                  <label for="hk-room">Room number</label>
+                  <input id="hk-room" name="room" inputmode="numeric" required pattern="[1-3][0-9]{2}" data-label="Room number" data-pattern-message="Enter your 3-digit room number, for example 204." aria-describedby="hk-room-error" />
+                  <p class="error-msg" id="hk-room-error"></p>
+                </div>
+                <div class="field">
+                  <label for="hk-time">When?</label>
+                  <select id="hk-time" name="when">
+                    <option>As soon as possible</option>
+                    <option>While I'm out today</option>
+                    <option>This evening (18:00–20:00)</option>
+                    <option>Tomorrow morning</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="hk-notes">Anything else? <span class="muted">(optional)</span></label>
+                <textarea id="hk-notes" name="notes" placeholder="For example: hypoallergenic pillows"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Send housekeeping request</button>
+            </form>
+          </section>
+        </div>
+
+        <aside class="cart card cart-desktop" aria-labelledby="cart-title">
+          <h2 id="cart-title">Your order</h2>
+          <div data-cart-summary></div>
+          <button class="btn btn-primary btn-block" type="button" data-checkout disabled>Review and place order</button>
+        </aside>
+      </div>
+
+      <section class="section" id="history" aria-labelledby="history-title">
+        <h2 id="history-title">Your orders and requests</h2>
+        <ul class="order-history" id="order-history"></ul>
+      </section>
+    </div>
+
+    <div class="cart-bar" id="cart-bar" hidden>
+      <button class="btn btn-gold" type="button" data-checkout>
+        <span id="cart-bar-count">0 items</span>
+        <span>Review order</span>
+        <span id="cart-bar-total">LKR 0</span>
+      </button>
+    </div>
+
+    <dialog id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="dialog-head">
+        <h2 id="checkout-title">Review your order</h2>
+        <button class="close-btn" type="button" data-close-dialog aria-label="Close">&times;</button>
+      </div>
+      <div class="dialog-body" id="checkout-body">
+        <div data-cart-summary></div>
+        <form class="form" id="checkout-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="co-room">Room number</label>
+              <input id="co-room" name="room" inputmode="numeric" required pattern="[1-3][0-9]{2}" data-label="Room number" data-pattern-message="Enter your 3-digit room number, for example 204." aria-describedby="co-room-error" />
+              <p class="error-msg" id="co-room-error"></p>
+            </div>
+            <div class="field">
+              <label for="co-name">Guest name</label>
+              <input id="co-name" name="name" autocomplete="name" required data-label="Guest name" aria-describedby="co-name-error" />
+              <p class="error-msg" id="co-name-error"></p>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Delivery</legend>
+            <div class="choice-group">
+              <label class="choice"><input type="radio" name="delivery" value="asap" checked /><span>As soon as possible</span></label>
+              <label class="choice"><input type="radio" name="delivery" value="later" /><span>Choose a time</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="co-time-field" hidden>
+            <label for="co-time">Delivery time</label>
+            <input id="co-time" name="time" type="time" min="06:30" max="23:30" data-label="Delivery time" aria-describedby="co-time-error" />
+            <p class="error-msg" id="co-time-error"></p>
+          </div>
+          <div class="field">
+            <label for="co-notes">Allergies or notes <span class="muted">(optional)</span></label>
+            <textarea id="co-notes" name="notes" placeholder="For example: no nuts, extra chilli on the side"></textarea>
+          </div>
+          <p class="hint muted">Charged to your room bill. You can cancel by chat within 5 minutes.</p>
+          <button class="btn btn-primary btn-block" type="submit">Place order</button>
+        </form>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Ambara Retreat</strong>, Passara Road, Ella, Sri Lanka. Front desk: dial 0 from your room phone, open 24 hours.</p>
+      <p>Need help right now? <a href="help.html">Emergency contacts</a>. Student prototype for Three Sixty Nine; bookings and payments are simulated.</p>
+    </div>
+  </footer>
+
+  <nav class="tab-bar" aria-label="Quick navigation">
+    <ul>
+      <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a></li>
+      <li><a href="room-service.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg><span>Dine</span></a></li>
+      <li><a href="facilities.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><span>Stay</span></a></li>
+      <li><a href="tours.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></a></li>
+      <li><a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg><span>Help</span></a></li>
+    </ul>
+  </nav>
+</body>
+</html>

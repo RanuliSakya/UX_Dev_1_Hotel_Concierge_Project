@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tours | Ambara Retreat, Ella</title>
+  <meta name="description" content="Curated tours around Ella with booking and enquiries." />
+  <meta name="theme-color" content="#0d1a30" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Marcellus&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <!-- Apply saved theme and text size before the page paints (avoids a flash) -->
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem("ambara.theme"));
+      var s = JSON.parse(localStorage.getItem("ambara.text"));
+      if (t) document.documentElement.dataset.theme = t;
+      if (s) document.documentElement.dataset.text = s;
+    } catch (e) {}
+  </script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tours.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" aria-label="Ambara Retreat home">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="13" r="5"/><path d="M2 26l8-9 5 5 6-8 9 12z"/></svg>
+        <span>Ambara</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="room-service.html">Room service</a></li>
+          <li><a href="facilities.html">Facilities</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="tours.html" aria-current="page">Tours</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="help.html">Help</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="room-service.html#order">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="visually-hidden" id="cart-link-label">Your order</span>
+          <span class="cart-count" data-count="0" aria-hidden="true">0</span>
+        </a>
+        <button class="icon-btn" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+          <span class="visually-hidden">Display settings</span>
+        </button>
+      </div>
+
+      <div class="settings-panel" id="settings-panel" hidden>
+        <h2>Display settings</h2>
+        <div class="setting-row">
+          <span id="label-text">Larger text</span>
+          <button class="switch" type="button" data-setting="text" aria-pressed="false" aria-labelledby="label-text"></button>
+        </div>
+        <div class="setting-row">
+          <span id="label-theme">Dark mode</span>
+          <button class="switch" type="button" data-setting="theme" aria-pressed="false" aria-labelledby="label-theme"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <div class="container">
+      <header class="page-intro">
+        <h1>Tours around Ella</h1>
+        <p>Small-group and private trips led by guides from the village. Pickup is from the hotel lobby.</p>
+      </header>
+
+      <h2 class="visually-hidden">Tour packages</h2>
+      <div class="card-grid grid">
+        <article class="tour-card">
+          <div class="card-art"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path d="M0 100 L70 60 L130 85 L210 35 L280 80 L340 55 L400 75 V140 H0 Z" fill="#1b2c4b"/>
+  <path d="M0 120 L90 95 L170 115 L260 90 L330 110 L400 100 V140 H0 Z" fill="#30476e"/>
+  <g fill="none" stroke="currentColor" stroke-width="2"><path d="M40 70 H360"/><path d="M60 110 v-25 a12 12 0 0 1 24 0 v25 M100 110 v-25 a12 12 0 0 1 24 0 v25 M140 110 v-25 a12 12 0 0 1 24 0 v25 M180 110 v-25 a12 12 0 0 1 24 0 v25 M220 110 v-25 a12 12 0 0 1 24 0 v25 M260 110 v-25 a12 12 0 0 1 24 0 v25 M300 110 v-25 a12 12 0 0 1 24 0 v25"/></g>
+</svg></div>
+          <div class="card-body">
+            <h3>Nine Arches Bridge and Demodara loop</h3>
+            <p class="muted">Walk through tea fields to the colonial-era viaduct and time it for the train crossing.</p>
+            <ul class="tour-facts">
+              <li>Duration <strong>3 hours</strong></li>
+              <li>Level <strong>Easy</strong></li>
+              <li>Pickup <strong>07:30</strong></li>
+            </ul>
+            <p><span class="price">LKR 6,500</span> <span class="muted">per person, guide and transport included</span></p>
+            <a class="btn btn-primary btn-sm" href="#tour-form" data-tour="nine-arches">Enquire or book</a>
+          </div>
+        </article>
+        <article class="tour-card">
+          <div class="card-art"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path d="M0 100 L70 60 L130 85 L210 35 L280 80 L340 55 L400 75 V140 H0 Z" fill="#1b2c4b"/>
+  <path d="M0 120 L90 95 L170 115 L260 90 L330 110 L400 100 V140 H0 Z" fill="#30476e"/>
+  <g fill="none" stroke="currentColor" stroke-width="2"><circle cx="210" cy="38" r="14"/><path d="M210 12v-6M186 22l-5-4M234 22l5-4M178 38h-7M242 38h7"/></g>
+</svg></div>
+          <div class="card-body">
+            <h3>Little Adam's Peak sunrise hike</h3>
+            <p class="muted">A gentle climb through tea estates to a 360° view over Ella Gap. Torch and breakfast box included.</p>
+            <ul class="tour-facts">
+              <li>Duration <strong>3.5 hours</strong></li>
+              <li>Level <strong>Moderate</strong></li>
+              <li>Pickup <strong>05:00</strong></li>
+            </ul>
+            <p><span class="price">LKR 5,500</span> <span class="muted">per person, guide and transport included</span></p>
+            <a class="btn btn-primary btn-sm" href="#tour-form" data-tour="adams-peak">Enquire or book</a>
+          </div>
+        </article>
+        <article class="tour-card">
+          <div class="card-art"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path d="M0 100 L70 60 L130 85 L210 35 L280 80 L340 55 L400 75 V140 H0 Z" fill="#1b2c4b"/>
+  <path d="M0 120 L90 95 L170 115 L260 90 L330 110 L400 100 V140 H0 Z" fill="#30476e"/>
+  <g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 112 C120 90 260 120 390 96" stroke-dasharray="4 5"/><rect x="150" y="84" width="34" height="16" rx="3"/><rect x="188" y="86" width="34" height="16" rx="3"/><rect x="226" y="88" width="34" height="16" rx="3"/></g>
+</svg></div>
+          <div class="card-body">
+            <h3>Ella to Kandy scenic train</h3>
+            <p class="muted">Reserved observation-class seats on one of the world's most beautiful railway lines, with hotel drop-off at Ella station.</p>
+            <ul class="tour-facts">
+              <li>Duration <strong>7 hours</strong></li>
+              <li>Level <strong>Easy</strong></li>
+              <li>Pickup <strong>06:40</strong></li>
+            </ul>
+            <p><span class="price">LKR 14,000</span> <span class="muted">per person, guide and transport included</span></p>
+            <a class="btn btn-primary btn-sm" href="#tour-form" data-tour="train">Enquire or book</a>
+          </div>
+        </article>
+        <article class="tour-card">
+          <div class="card-art"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path d="M0 100 L70 60 L130 85 L210 35 L280 80 L340 55 L400 75 V140 H0 Z" fill="#1b2c4b"/>
+  <path d="M0 120 L90 95 L170 115 L260 90 L330 110 L400 100 V140 H0 Z" fill="#30476e"/>
+  <g fill="none" stroke="currentColor" stroke-width="2"><path d="M200 30 v70 M210 30 v74 M220 30 v70"/><path d="M180 112 q40 -14 80 0"/></g>
+</svg></div>
+          <div class="card-body">
+            <h3>Ravana Falls and caves</h3>
+            <p class="muted">Visit the 25 m waterfall and the cave linked to the Ramayana legend, with a local guide.</p>
+            <ul class="tour-facts">
+              <li>Duration <strong>4 hours</strong></li>
+              <li>Level <strong>Moderate</strong></li>
+              <li>Pickup <strong>09:00</strong></li>
+            </ul>
+            <p><span class="price">LKR 7,800</span> <span class="muted">per person, guide and transport included</span></p>
+            <a class="btn btn-primary btn-sm" href="#tour-form" data-tour="ravana">Enquire or book</a>
+          </div>
+        </article>
+        <article class="tour-card">
+          <div class="card-art"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path d="M0 100 L70 60 L130 85 L210 35 L280 80 L340 55 L400 75 V140 H0 Z" fill="#1b2c4b"/>
+  <path d="M0 120 L90 95 L170 115 L260 90 L330 110 L400 100 V140 H0 Z" fill="#30476e"/>
+  <g fill="none" stroke="currentColor" stroke-width="2"><path d="M30 120 q60 -30 120 0 M110 120 q60 -30 120 0 M190 120 q60 -30 120 0 M270 120 q60 -30 120 0"/><path d="M320 30 c-14 4-18 18-12 26 10-2 18-12 12-26z"/></g>
+</svg></div>
+          <div class="card-body">
+            <h3>Uva tea estate and factory</h3>
+            <p class="muted">Pluck leaves with estate workers, tour a working factory and taste five grades of tea.</p>
+            <ul class="tour-facts">
+              <li>Duration <strong>5 hours</strong></li>
+              <li>Level <strong>Easy</strong></li>
+              <li>Pickup <strong>08:30</strong></li>
+            </ul>
+            <p><span class="price">LKR 9,500</span> <span class="muted">per person, guide and transport included</span></p>
+            <a class="btn btn-primary btn-sm" href="#tour-form" data-tour="tea">Enquire or book</a>
+          </div>
+        </article>
+      </div>
+
+      <section class="section form-layout" aria-labelledby="tour-form-title">
+        <div>
+          <h2 id="tour-form-title">Book or ask about a tour</h2>
+          <p class="muted">Send a booking request or just a question. The tour desk replies within an hour between 07:00 and 21:00. Nothing is charged until you confirm.</p>
+          <p class="notice">Private tours and custom routes are possible. Mention it in your message.</p>
+        </div>
+
+        <div>
+          <form class="form card" id="tour-form" novalidate>
+            <fieldset class="field">
+              <legend>What would you like to do?</legend>
+              <div class="choice-group">
+                <label class="choice"><input type="radio" name="kind" value="book" required checked /><span>Book a tour</span></label>
+                <label class="choice"><input type="radio" name="kind" value="enquire" /><span>Ask a question</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="t-tour">Tour</label>
+              <select id="t-tour" name="tour" required data-label="Tour" aria-describedby="t-tour-error">
+                <option value="">Choose a tour</option>
+                <option value="nine-arches">Nine Arches Bridge and Demodara loop (LKR 6,500)</option>
+                <option value="adams-peak">Little Adam's Peak sunrise hike (LKR 5,500)</option>
+                <option value="train">Ella to Kandy scenic train (LKR 14,000)</option>
+                <option value="ravana">Ravana Falls and caves (LKR 7,800)</option>
+                <option value="tea">Uva tea estate and factory (LKR 9,500)</option>
+              </select>
+              <p class="error-msg" id="t-tour-error"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="t-date">Date</label>
+                <input id="t-date" name="date" type="date" required data-label="Date" aria-describedby="t-date-error" />
+                <p class="error-msg" id="t-date-error"></p>
+              </div>
+              <div class="field">
+                <label for="t-guests">Guests</label>
+                <input id="t-guests" name="guests" type="number" min="1" max="10" value="2" required data-label="Guests" aria-describedby="t-guests-error" />
+                <p class="error-msg" id="t-guests-error"></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="t-name">Your name</label>
+                <input id="t-name" name="name" autocomplete="name" required data-label="Your name" aria-describedby="t-name-error" />
+                <p class="error-msg" id="t-name-error"></p>
+              </div>
+              <div class="field">
+                <label for="t-room">Room number</label>
+                <input id="t-room" name="room" inputmode="numeric" required pattern="[1-3][0-9]{2}" data-label="Room number" data-pattern-message="Enter your 3-digit room number, for example 204." aria-describedby="t-room-error" />
+                <p class="error-msg" id="t-room-error"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="t-email">Email <span class="muted">(optional, for a copy of the itinerary)</span></label>
+              <input id="t-email" name="email" type="email" autocomplete="email" data-label="Email" aria-describedby="t-email-error" />
+              <p class="error-msg" id="t-email-error"></p>
+            </div>
+            <div class="field">
+              <label for="t-notes">Message <span class="muted">(optional)</span></label>
+              <textarea id="t-notes" name="notes" placeholder="Dietary needs, mobility, child seats…"></textarea>
+            </div>
+            <p class="muted" id="t-estimate" aria-live="polite"></p>
+            <button class="btn btn-primary" type="submit" id="t-submit">Send booking request</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Ambara Retreat</strong>, Passara Road, Ella, Sri Lanka. Front desk: dial 0 from your room phone, open 24 hours.</p>
+      <p>Need help right now? <a href="help.html">Emergency contacts</a>. Student prototype for Three Sixty Nine; bookings and payments are simulated.</p>
+    </div>
+  </footer>
+
+  <nav class="tab-bar" aria-label="Quick navigation">
+    <ul>
+      <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a></li>
+      <li><a href="room-service.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 3v18"/><path d="M17 3c-2 2-3 5-3 8h3v10"/></svg><span>Dine</span></a></li>
+      <li><a href="facilities.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-5h6v5"/></svg><span>Stay</span></a></li>
+      <li><a href="tours.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></a></li>
+      <li><a href="help.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg><span>Help</span></a></li>
+    </ul>
+  </nav>
+</body>
+</html>
